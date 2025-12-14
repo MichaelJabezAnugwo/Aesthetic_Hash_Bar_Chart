@@ -4,7 +4,7 @@
 
 This is a simple Python script that transforms a text input into a visual representation using SHA-256 hashing and matplotlib.
 
-## 🔍 What It Does
+## What It Does
 
 - Takes a string input (e.g., "secrecy is beautiful")
 - Hashes it using the SHA-256 algorithm
