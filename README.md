@@ -1,52 +1,31 @@
-
-```markdown
 # Visual Hash Generator
 
-This is a simple Python script that transforms a text input into a visual representation using SHA-256 hashing and matplotlib.
+A Python script that turns any text into a bar chart of its SHA-256 hash.
 
-## What It Does
+## What it does
 
-- Takes a string input (e.g., "secrecy is beautiful")
-- Hashes it using the SHA-256 algorithm
-- Converts the hexadecimal hash into a list of integers
-- Visualizes the hash as a bar chart
+1. Takes a text input
+2. Hashes it with SHA-256
+3. Splits the hash into 32 bytes, each with a value from 0 to 255
+4. Draws one bar per byte
 
-This is part of an ongoing exploration into **aesthetic encryption** — using cryptographic data as a source for abstract visual expression.
+![Bar chart of a SHA-256 hash](img.png)
 
-## Requirements
+## Hashing is not encryption
 
-- Python 3.x
-- matplotlib
+Encryption is reversible with the right key. Hashing is one-way: there is no key, and the original text can't be decrypted from the hash.
 
-Install matplotlib with:
+An earlier version of this project called this "aesthetic encryption". I corrected it because the difference matters in security.
+
+## Try this
+
+Run the script with `secrecy is beautiful`, then with `Secrecy is beautiful`. One changed letter produces a completely different chart. This is called the avalanche effect.
+
+## Run it
 
 ```bash
 pip install matplotlib
+python hash_visualizer.py
 ```
 
-## How to Run
-
-1. Open the script in your Python environment
-2. Change the `text` variable to any string you want to visualize
-3. Run the script
-4. A bar chart will appear showing the numeric pattern of the hash
-
-## Example
-
-Input:
-```
-"secrecy is beautiful"
-```
-
-Output:  
-A 32-bar chart where each bar represents a byte of the SHA-256 hash.
-
-![img.png](img.png)
-
-## Inspiration
-
-This project is part of a broader concept called **aesthetic encryption** — reimagining encrypted data not as something to decode, but something to experience.
-
----
-
-Feel free to remix, expand, or build on this idea.
+Change the `text` variable to use your own input.
